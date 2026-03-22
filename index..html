@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+
+  body { text-align: center; background: gold; font-family: sans-serif; }
+  #box { font-size: 100px; background: white; margin: 50px auto; 
+         width: 200px; height: 200px; line-height: 200px; 
+         border: 8px solid red; border-radius: 20px; }
+  button { padding: 20px; font-size: 20px; border-radius: 10px; }
+</style>
+</head>
+<body>
+
+<div id="start_div">
+  <h2>Hindi Pathshala</h2>
+  <button onclick="shuru()">START 🔊</button>
+</div>
+
+<div id="app" style="display:none" onclick="agla()">
+    <h2 id="txt" style="font-size: 50px; margin-bottom: 20px;">अनार</h2>
+    
+    <div id="box" style="font-size: 100px; background: white; margin: 20px auto; width: 220px; height: 220px; line-height: 220px; border: 8px solid red; border-radius: 20px;">अ</div>
+</div>
+
+
+<script>
+const data = [
+  {c:'अ', w:'अनार'}, {c:'आ', w:'आम'}, {c:'इ', w:'इमली'},
+  {c:'ई', w:'ईख'}, {c:'उ', w:'उल्लू'}, {c:'ऊ', w:'ऊन'},
+  {c:'ए', w:'एड़ी'}, {c:'ऐ', w:'ऐनक'}, {c:'ओ', w:'ओखली'},
+  {c:'औ', w:'औरत'}, {c:'अं', w:'अंगूर'}, {c:'क', w:'कबूतर'},
+  {c:'ख', w:'खरगोश'}, {c:'ग', w:'गमला'}, {c:'घ', w:'घड़ी'},
+  {c:'च', w:'चम्मच'}, {c:'छ', w:'छतरी'}, {c:'ज', w:'जहाज'},
+  {c:'झ', w:'झंडा'}, {c:'ट', w:'टमाटर'}, {c:'ठ', w:'ठठेरा'},
+  {c:'ड', w:'डमरू'}, {c:'ढ', w:'ढक्कन'}, {c:'त', w:'तरबूज'},
+  {c:'थ', w:'थर्मस'}, {c:'द', w:'दवात'}, {c:'ध', w:'धनुष'},
+  {c:'न', w:'नल'}, {c:'प', w:'पतंग'}, {c:'फ', w:'फल'},
+  {c:'ब', w:'बत्तख'}, {c:'भ', w:'भालू'}, {c:'म', w:'मछली'},
+  {c:'य', w:'यज्ञ'}, {c:'र', w:'रथ'}, {c:'ल', w:'लट्टू'},
+  {c:'व', w:'वक'}, {c:'श', w:'शलगम'}, {c:'ष', w:'षटकोण'},
+  {c:'स', w:'सपेरा'}, {c:'ह', w:'हाथी'}, {c:'क्ष', w:'क्षत्रिय'},
+  {c:'त्र', w:'त्रिशूल'}, {c:'ज्ञ', w:'ज्ञानी'}
+];
+
+let n = 0;
+function shuru() {
+  document.getElementById('start_div').style.display='none';
+  document.getElementById('app').style.display='block';
+  bol();
+}
+
+function agla() {
+  n++; if(n >= data.length) n = 0;
+  bol();
+}
+
+function bol() {
+  document.getElementById('box').innerText = data[n].c;
+  document.getElementById('txt').innerText = data[n].w;
+  
+  // Awaaz wali main lines:
+  let m = new SpeechSynthesisUtterance(data[n].c + ' se ' + data[n].w);
+  m.lang = 'hi-IN';
+  window.speechSynthesis.cancel();
+  window.speechSynthesis.speak(m);
+  }
+
+  function shuru() {
+    document.getElementById('start_div').style.display = 'none';
+    document.getElementById('app').style.display = 'block';
+    bol();
+  }
+
+  function agla() {
+    n++; 
+    if (n >= data.length) n = 0;
+    bol();
+  }
+
+  function bol() {
+    document.getElementById('box').innerText = data[n].c;
+    document.getElementById('txt').innerText = data[n].w;
+    
+    // Awaaz nikalne ka code
+    let m = new SpeechSynthesisUtterance(data[n].c + ' se ' + data[n].w);
+    m.lang = 'hi-IN';
+    m.rate = 0.8;
+    m.pitch = 1.1;
+      speechSynthesis.cancel();
+    speechSynthesis.speak(m);
+  }
+</script>
+</body>
+</html>
